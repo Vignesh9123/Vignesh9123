@@ -85,6 +85,17 @@ export const DATA = {
     {
       company: "OpenText",
       href: "https://opentext.com",
+      badges:[],
+      location: "Bengaluru, IN",
+      title: "Associate Consultant",
+      logoUrl: "/OpenText.jpg",
+      start: "Jul 2026",
+      end:"",
+      description:""
+    },
+    {
+      company: "OpenText",
+      href: "https://opentext.com",
       badges: ["FastAPI", "AngularJS", "Flask","Plugin architecture", "Automation"],
       location: "Bengaluru, IN",
       title: "Intern",
@@ -92,7 +103,6 @@ export const DATA = {
       start: "Oct 2025",
       end: "Apr 2026",
       description:"Implemented Python-based build scripts to generate ZIP distributions of an automation platform used for installation, migration, and upgrades across multiple OpenText products.\nWorked on refactoring the Flask codebase into a FastAPI plugin-based architecture."
-        // "Designed and implemented a robust password encryption and browser cookie storage system in Ruby on Rails. Leveraged the Yahoo finance API to develop the dividend.com equity screener",
     },
   ],
   education: [
