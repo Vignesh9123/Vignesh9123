@@ -90,7 +90,7 @@ export const DATA = {
       title: "Associate Consultant",
       logoUrl: "/OpenText.jpg",
       start: "Jul 2026",
-      end:"",
+      end:null,
       description:""
     },
     {
