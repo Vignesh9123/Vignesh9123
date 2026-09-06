@@ -7,40 +7,44 @@ export async function getDiary(){
         }
     });
     const xml = await response.text()
-
     const dom = htmlparser.parseDocument(xml,{
         xmlMode: true
     });
+
     
     const rows = htmlparser.DomUtils.getElements({
         tag_name: "item",
     }, dom, true);
+    
     const details = rows.map(row => {
         const name = htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "letterboxd:filmTitle",
-        }, row, true)[0])
+        }, row, true))
         const link = htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "link",
         }, row, true)[0])
+        if(link.includes("/list/")){
+            return null
+        }
         const rating = Number(htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "letterboxd:memberRating",
-        }, row, true)[0]))
+        }, row, true)))
     
         const watchedOn = new Date(htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "letterboxd:watchedDate",
-        }, row, true)[0]))
+        }, row, true)))
         const liked = htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "letterboxd:memberLike",
-        }, row, true)[0]) == "Yes"
+        }, row, true)) == "Yes"
         const isARewatch = htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "letterboxd:rewatch",
-        }, row, true)[0]) == "Yes"
+        }, row, true)) == "Yes"
         const hasReviewed = htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "guid",
         }, row, true)[0]).includes("review")
         const releaseYear = htmlparser.DomUtils.innerText(htmlparser.DomUtils.getElements({
             tag_name: "letterboxd:filmYear",
-        }, row, true)[0])
+        }, row, true))
         const reviewWritten = hasReviewed ? htmlparser.DomUtils.innerText(htmlparser.parseDocument(htmlparser.DomUtils.textContent(htmlparser.DomUtils.getElements({
             tag_name: "description",
         }, row, true)).trim()).children[2]) : null
@@ -49,5 +53,6 @@ export async function getDiary(){
         }, row, true))))[0].attribs.src
         return {name, link, releaseYear, rating,watchedOn , liked, isARewatch, hasReviewed, reviewWritten, image}
     })
-    return details
+    const filteredDetails = details.filter(d => d != null)
+    return filteredDetails;
 }
