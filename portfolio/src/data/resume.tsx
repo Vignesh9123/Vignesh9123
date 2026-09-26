@@ -118,6 +118,36 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "UptimeChain",
+      href: "https://git.new/uptimechain",
+      dates: "May 2026",
+      active: true,
+      description:
+        "A decentralized website uptime monitoring protocol built on Solana. It leverages independent validator nodes to perform website health checks, reach quorum-based consensus, and generate verifiable monitoring reports. Reports are stored on IPFS, with cryptographic hashes anchored on Solana for transparent and tamper-evident verification.",
+      technologies: [
+        "React.js", 
+        "Bun",
+        "Typescript",
+        "PostgreSQL",
+        "Docker", 
+        "Prisma ORM" ,
+        "Solana",
+        "Rust",
+        "Anchor",
+        "IPFS",
+        "Redis",
+        "TurboRepo"
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://git.new/uptimechain",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/uptimechain-client-dash.png",
+      video: "",
+    },{
       title: "StreamForge",
       href: "https://dub.sh/video-hls-demo",
       dates: "July 2025",
