@@ -79,8 +79,15 @@ export const DATA = {
       },
     },
   },
-  nowWatching:[
-  ],
+  nowWatching:[{
+    title: "How I Met Your Mother",
+    genre: "Comedy",
+    year: "2005",
+    link: "https://www.hotstar.com/in/shows/how-i-met-your-mother/8323?utm_source=gwa",
+    ott: "JioHotstar",
+    imageLink: "https://m.media-amazon.com/images/M/MV5BNjg1MDQ5MjQ2N15BMl5BanBnXkFtZTYwNjI5NjA3._V1_.jpg",
+    description:"A father recounts to his children the journey he and his four best friends took leading up to him meeting their mother."
+  }],
   work: [
     {
       company: "OpenText",
